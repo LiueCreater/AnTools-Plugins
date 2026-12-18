@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/LiueCreater/AnTools-Plugins/main/schema/plugin.schema.json",
+  "title": "AnTools 插件元信息",
+  "description": "AnTools-Plugins 仓库中每个插件目录下的 plugin.json，由 Action 从 zip 内 basic.txt 生成。",
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "package",
+    "version",
+    "zip",
+    "uploadtime",
+    "updatetime",
+    "versions"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema": {
+      "type": "integer",
+      "const": 1,
+      "description": "结构版本，字段语义变更时递增"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "插件名，可重复，不作唯一键"
+    },
+    "short": {
+      "type": "string",
+      "maxLength": 10,
+      "description": "主页按钮简写名"
+    },
+    "package": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_-]+)+$",
+      "maxLength": 60,
+      "description": "唯一包名，与目录名一致"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "最新版本，与 zip 文件名一致"
+    },
+    "desc": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "brief": {
+      "type": "string",
+      "maxLength": 15
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "type": {
+      "enum": ["tool", "automation", "bundle"]
+    },
+    "icon": {
+      "type": "string",
+      "description": "包内图标相对路径，可为空"
+    },
+    "entry": {
+      "type": "string",
+      "description": "入口页，默认 ui/index.html"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "minApi": {
+      "type": "integer",
+      "minimum": 24
+    },
+    "accept": {
+      "type": "string"
+    },
+    "zip": {
+      "type": "string",
+      "pattern": "^.+-[^-]+\\.zip$"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 41943040
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "uploadtime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "首次入库时间（北京时间 +08:00），之后不变"
+    },
+    "updatetime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "最新版本 zip 的提交时间（北京时间 +08:00）"
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "全部版本，按版本新旧倒序",
+      "items": {
+        "type": "object",
+        "required": ["version", "zip", "size", "sha256", "updatetime"],
+        "additionalProperties": true,
+        "properties": {
+          "version": {"type": "string"},
+          "zip": {"type": "string"},
+          "size": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "updatetime": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  }
+}

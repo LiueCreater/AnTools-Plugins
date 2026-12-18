@@ -24,71 +24,44 @@ jobs:
           p = Path('.github/scripts/build_plugin_index.py')
           s = p.read_text()
           old_known = '    "accessibility", "cache", "hub", "launch.plugin", "location", "motion",\n}'
-          new_known = '    "accessibility", "cache", "hub", "launch.plugin", "location", "motion",\n    # 插件实际使用、宿主较新版本提供的权限\n    "webview", "download", "background", "media.mux",\n}'
+          new_known = '    "accessibility", "cache", "hub", "launch.plugin", "location", "motion",\n    "webview", "download", "background", "media.mux",\n}'
           assert old_known in s
           s = s.replace(old_known, new_known)
-          helper = '''def split_permissions(text: str) -> list[str]:
-    """按顶层逗号拆分权限，保留 net[a.com,b.com] 方括号内的逗号。"""
-    parts: list[str] = []
-    depth = 0
-    current: list[str] = []
-    for ch in text:
-        if ch == "[":
-            depth += 1
-            current.append(ch)
-        elif ch == "]":
-            depth = max(0, depth - 1)
-            current.append(ch)
-        elif ch in ",，" and depth == 0:
-            item = "".join(current).strip()
-            if item:
-                parts.append(item)
-            current = []
-        else:
-            current.append(ch)
-    tail = "".join(current).strip()
-    if tail:
-        parts.append(tail)
-    return parts'''
+          helper = "\n".join([
+              "def split_permissions(text: str) -> list[str]:",
+              "    parts: list[str] = []",
+              "    depth = 0",
+              "    current: list[str] = []",
+              "    for ch in text:",
+              "        if ch == '[':",
+              "            depth += 1",
+              "            current.append(ch)",
+              "        elif ch == ']':",
+              "            depth = max(0, depth - 1)",
+              "            current.append(ch)",
+              "        elif ch in ',，' and depth == 0:",
+              "            item = ''.join(current).strip()",
+              "            if item:",
+              "                parts.append(item)",
+              "            current = []",
+              "        else:",
+              "            current.append(ch)",
+              "    tail = ''.join(current).strip()",
+              "    if tail:",
+              "        parts.append(tail)",
+              "    return parts",
+          ])
           anchor = 'def parse_manifest(text: str, label: str) -> dict:'
           assert anchor in s and 'def split_permissions' not in s
           s = s.replace(anchor, helper + '\n\n\n' + anchor)
-          old_perm = '''            permissions = [
-                p.strip()
-                for p in re.split(r"[,，]", manifest.get("permissions", ""))
-                if p.strip()
-            ]
-            for perm in permissions:
-                bare = perm.split("[", 1)[0]
-                if perm.startswith("net[") or bare in KNOWN_PERMISSIONS:
-                    continue
-                warn(f"{label}: 权限 {perm} 不在已知清单内，请确认拼写")
-'''
-          new_perm = '''            permissions = split_permissions(manifest.get("permissions", ""))
-            for perm in permissions:
-                if perm.startswith("net[") and perm.endswith("]"):
-                    if not perm[4:-1].strip():
-                        warn(f"{label}: 网络权限 net[] 内容为空")
-                    continue
-                if perm in KNOWN_PERMISSIONS:
-                    continue
-                warn(f"{label}: 权限 {perm} 不在已知清单内，请确认拼写")
-'''
+          old_perm = '            permissions = [\n                p.strip()\n                for p in re.split(r"[,，]", manifest.get("permissions", ""))\n                if p.strip()\n            ]'
+          new_perm = '            permissions = split_permissions(manifest.get("permissions", ""))'
           assert old_perm in s
           s = s.replace(old_perm, new_perm)
-          old_zip = '''        if not match:
-            fail(f"{label}: {path.name} 不符合「<包名>-<版本名>.zip」")
-            continue
-'''
-          new_zip = '''        if path.name != path.name.lower():
-            fail(f"{label}: {path.name} 必须全部小写（只允许英文、数字、.、-、_）")
-            continue
-        if not match:
-            fail(f"{label}: {path.name} 不符合「<包名>-<版本名>.zip」")
-            continue
-'''
-          assert old_zip in s
-          s = s.replace(old_zip, new_zip)
+          old_loop = '    for path in zips:\n        match = re.match'
+          new_loop = '    for path in zips:\n        if path.name != path.name.lower():\n            fail(f"{label}: {path.name} 必须全部小写（只允许英文、数字、.、-、_）")\n            continue\n        match = re.match'
+          assert old_loop in s
+          s = s.replace(old_loop, new_loop)
           p.write_text(s)
           r = Path('README.md')
           t = r.read_text()
@@ -97,6 +70,7 @@ jobs:
           assert old_doc in t
           r.write_text(t.replace(old_doc, new_doc))
           PY
+          python3 -m py_compile .github/scripts/build_plugin_index.py
 
       - name: Commit and push
         run: |

@@ -1,5 +1,10 @@
 [
   {
+    "name": "日历笔记",
+    "author": "豆包",
+    "package": "com.antools.calendarnote.li"
+  },
+  {
     "name": "APK 对比",
     "author": "AnTools",
     "package": "com.antools.apkdiff.li"

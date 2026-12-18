@@ -1,5 +1,10 @@
 [
   {
+    "name": "哔哩下载器",
+    "author": "豆包",
+    "package": "com.antools.bilidownload.li"
+  },
+  {
     "name": "APK 改包",
     "author": "AnTools",
     "package": "com.antools.apkeditor"

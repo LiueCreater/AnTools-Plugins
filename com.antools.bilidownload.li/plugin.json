@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "name": "哔哩下载器",
+  "short": "哔哩下载",
+  "package": "com.antools.bilidownload.li",
+  "version": "1.6.5",
+  "desc": "粘贴 B 站链接（BV/av/b23.tv）解析后选画质、音质与输出格式，支持插件内多线程下载、后台继续与复制直链；支持多 P 选择、网页登录、扫码登录和 Cookie 登录，登录后可解锁 1080P 及以上。1080P 及以下非杜比由宿主合并为 MP4，更高画质、杜比或 Hi-Res 分轨保存。文件默认存入 AnTools 输出目录，每个视频单独文件夹，分轨 .mp4 与 .m4a 同目录同名，也可自选 SAF 文件夹。「收藏夹」可多选下载；「已下载」回看输出文件；「本地缓存」只读扫描 B 站手机版/HD 版离线缓存，多选离线导出 MP4（4K/杜比/AV1 或合并失败自动分轨并说明原因），也可在列表直接点「播放」在插件内双源播放视频与音频缓存，支持分轨、仅视频、仅音频，已下架视频有缓存也能导出；不联网、不改原文件，Android 11+ 被拦截时提供复制到 Download/bili_cache 与 adb 教程、手动路径扫描。本地缓存需宿主 v1.0demo14fix1+（长视频合并修复）。仅供个人学习与离线观看，请于 24 小时内删除，勿二次传播。",
+  "brief": "存 B 站视频到本机",
+  "author": "豆包",
+  "type": "tool",
+  "icon": "assets/icon.png",
+  "entry": "ui/index.html",
+  "permissions": [
+    "net[*.bilibili.com",
+    "bilibili.com",
+    "api.bilibili.com",
+    "passport.bilibili.com",
+    "account.bilibili.com",
+    "*.bilivideo.com",
+    "*.bilivideo.cn",
+    "*.hdslb.com",
+    "b23.tv",
+    "*.biliapi.net]",
+    "webview",
+    "download",
+    "file.limited",
+    "file.full",
+    "background",
+    "media.mux",
+    "share",
+    "ui.openExternal",
+    "ui.toast",
+    "clipboard.read",
+    "clipboard.write"
+  ],
+  "minApi": 24,
+  "accept": "",
+  "zip": "com.antools.bilidownload.li-1.6.5.zip",
+  "size": 124659,
+  "sha256": "a449a92cfdd9d5ce9ab698f8d48bb242af9e1c43e5567a6b27c99c20976e4b36",
+  "uploadtime": "2026-12-18T21:08:15+08:00",
+  "updatetime": "2026-12-18T21:08:15+08:00",
+  "versions": [
+    {
+      "version": "1.6.5",
+      "zip": "com.antools.bilidownload.li-1.6.5.zip",
+      "size": 124659,
+      "sha256": "a449a92cfdd9d5ce9ab698f8d48bb242af9e1c43e5567a6b27c99c20976e4b36",
+      "updatetime": "2026-12-18T21:08:15+08:00"
+    },
+    {
+      "version": "1.6.4",
+      "zip": "com.antools.bilidownload.li-1.6.4.zip",
+      "size": 123590,
+      "sha256": "582448c5b8bf079f60540a8bf6050df790664658c09a339e34b2dfb1f97e51d2",
+      "updatetime": "2026-12-18T21:08:15+08:00"
+    },
+    {
+      "version": "1.6.3",
+      "zip": "com.antools.bilidownload.li-1.6.3.zip",
+      "size": 123007,
+      "sha256": "8a0daba7d2d487323e2cd9da5e1fbcff02be7c91ea5b080ba56e54532f2ef131",
+      "updatetime": "2026-12-18T21:08:15+08:00"
+    },
+    {
+      "version": "1.6.2",
+      "zip": "com.antools.bilidownload.li-1.6.2.zip",
+      "size": 122581,
+      "sha256": "4d1b372f6fda8a54578648469584783d949c458cf410523f2a82046590ee4b6c",
+      "updatetime": "2026-12-18T21:08:15+08:00"
+    },
+    {
+      "version": "1.6.1",
+      "zip": "com.antools.bilidownload.li-1.6.1.zip",
+      "size": 121519,
+      "sha256": "157fdb2e011268675f62ffa6231dd5fe181b50cc5a3d45cdd3d9d8beeb877ebc",
+      "updatetime": "2026-12-18T21:08:15+08:00"
+    }
+  ]
+}

@@ -14,8 +14,10 @@
 ├── schema/
 │   └── plugin.schema.json                  # plugin.json 的 JSON Schema
 └── .github/
-    ├─ scripts/build_plugin_index.py       # 校验 + 生成索引
-    └── workflows/build-plugin-index.yml
+    ├── scripts/
+    │   └── build_plugin_index.py           # 校验 + 生成索引
+    └── workflows/
+        └── build-plugin-index.yml
 ```
 
 - 插件目录放在 `main` 分支**根目录**下，目录名即包名；

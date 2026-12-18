@@ -84,7 +84,7 @@ GitHub 路径与 Android 包名都区分大小写，一律小写；**禁止中�
 | `type` | `basic.txt` | `tool` / `automation` / `bundle`，默认 `tool` |
 | `icon` | `basic.txt` | 包内图标相对路径，可空 |
 | `entry` | `basic.txt` | 入口页，默认 `ui/index.html` |
-| `permissions` | `basic.txt` | 权限数组，逗号分隔展开 |
+| `permissions` | `basic.txt` | 权限数组，按顶层逗号拆分展开；`net[a.com,b.com]` 方括号里的逗号属于同一项 |
 | `minApi` | `basic.txt` | 整数，默认 `24` |
 | `accept` | `basic.txt` | 可接收的分享类型，可空 |
 | `zip` | 文件名 | 最新版本的包名 |

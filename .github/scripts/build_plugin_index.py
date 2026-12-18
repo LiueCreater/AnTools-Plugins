@@ -41,6 +41,7 @@ KNOWN_PERMISSIONS = {
     "file.limited", "file.full", "clipboard.read", "sysinfo", "device.info",
     "notification", "clipboard.write", "ui.toast", "automation", "overlay",
     "accessibility", "cache", "hub", "launch.plugin", "location", "motion",
+    "webview", "download", "background", "media.mux",
 }
 
 FORBIDDEN_NAMES = {"antools.js"}
@@ -97,6 +98,30 @@ def sha256_of(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def split_permissions(text: str) -> list[str]:
+    parts: list[str] = []
+    depth = 0
+    current: list[str] = []
+    for ch in text:
+        if ch == '[':
+            depth += 1
+            current.append(ch)
+        elif ch == ']':
+            depth = max(0, depth - 1)
+            current.append(ch)
+        elif ch in ',，' and depth == 0:
+            item = ''.join(current).strip()
+            if item:
+                parts.append(item)
+            current = []
+        else:
+            current.append(ch)
+    tail = ''.join(current).strip()
+    if tail:
+        parts.append(tail)
+    return parts
 
 
 def parse_manifest(text: str, label: str) -> dict:
@@ -238,11 +263,7 @@ def inspect_zip(path: Path, pkg: str, version: str, label: str) -> dict | None:
                 if value and len(value) > limit:
                     fail(f"{label}: {field} 超过 {limit} 字（当前 {len(value)} 字）")
 
-            permissions = [
-                p.strip()
-                for p in re.split(r"[,，]", manifest.get("permissions", ""))
-                if p.strip()
-            ]
+            permissions = split_permissions(manifest.get("permissions", ""))
             for perm in permissions:
                 bare = perm.split("[", 1)[0]
                 if perm.startswith("net[") or bare in KNOWN_PERMISSIONS:
@@ -302,6 +323,9 @@ def build_plugin(directory: Path) -> dict | None:
     versions: list[dict] = []
     seen: set[str] = set()
     for path in zips:
+        if path.name != path.name.lower():
+            fail(f"{label}: {path.name} 必须全部小写（只允许英文、数字、.、-、_）")
+            continue
         match = re.match(r"^(?P<pkg>.+)-(?P<ver>[^-]+)\.zip$", path.name, re.IGNORECASE)
         if not match:
             fail(f"{label}: {path.name} 不符合「<包名>-<版本名>.zip」")

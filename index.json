@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "name": "APK 改包",
+    "author": "AnTools",
+    "package": "com.antools.apkeditor"
+  }
+]

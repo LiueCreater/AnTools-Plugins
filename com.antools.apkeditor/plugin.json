@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "name": "APK 改包",
+  "short": "APK 改包",
+  "package": "com.antools.apkeditor",
+  "version": "1.0.1",
+  "desc": "选一个 APK，自动读出应用名、图标、包名和版本号；改完直接重新打包并重签名（v2）。支持一键生成共存包名、连带替换 provider authority，改完能和原版一起装。",
+  "brief": "改名换图标做共存版",
+  "author": "AnTools",
+  "type": "tool",
+  "icon": "assets/icon.png",
+  "entry": "ui/index.html",
+  "permissions": [
+    "file.limited",
+    "share",
+    "ui.openExternal",
+    "clipboard.write",
+    "ui.toast"
+  ],
+  "minApi": 24,
+  "accept": "application/vnd.android.package-archive,.apk",
+  "zip": "com.antools.apkeditor-1.0.1.zip",
+  "size": 46773,
+  "sha256": "ce9e6f3dd6ff116c231040c0e083b27a6adb1aa8efa44a3163d83161e9208b27",
+  "uploadtime": "2026-12-18T21:01:43+08:00",
+  "updatetime": "2026-12-18T21:01:43+08:00",
+  "versions": [
+    {
+      "version": "1.0.1",
+      "zip": "com.antools.apkeditor-1.0.1.zip",
+      "size": 46773,
+      "sha256": "ce9e6f3dd6ff116c231040c0e083b27a6adb1aa8efa44a3163d83161e9208b27",
+      "updatetime": "2026-12-18T21:01:43+08:00"
+    },
+    {
+      "version": "1.0.0",
+      "zip": "com.antools.apkeditor-1.0.0.zip",
+      "size": 44537,
+      "sha256": "cd0f3ea00e001c9f545e409e66f0ef8ea9438af08f548d0b5a5e4efef40302fd",
+      "updatetime": "2026-12-18T21:01:43+08:00"
+    }
+  ]
+}

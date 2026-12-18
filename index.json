@@ -1,5 +1,10 @@
 [
   {
+    "name": "APK 对比",
+    "author": "AnTools",
+    "package": "com.antools.apkdiff.li"
+  },
+  {
     "name": "哔哩下载器",
     "author": "豆包",
     "package": "com.antools.bilidownload.li"

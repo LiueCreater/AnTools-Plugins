@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "APK 对比",
+  "short": "APK 对比",
+  "package": "com.antools.apkdiff.li",
+  "version": "1.1.0",
+  "desc": "选两个 APK，以其中一个为基础，逐项比较另一份与它的差异。先读出两包的包名、版本名、版本号，由你决定谁作基础；然后从五个维度对比：APK 包结构（ZIP 条目增删改、原始/压缩大小、CRC）、AXML（AndroidManifest 与包内任意 XML 的属性逐条比对）、ARSC（resources.arsc 资源条目与取值，按 config 区分，style/array/plurals 展开到子项）、DEX（classes*.dex 的类、方法、字段签名增删）、HEX（默认整包按 4 KB 分块，也可切到按条目解压后逐字节看十六进制）。结果页同时给出两包的 MD5、SHA-256、CRC32 及是否一致，并在 CRC32 下方校验签名证书是否一致。条目多时自动分页，页面与标签切换带动画，界面跟随宿主深浅色主题。支持导出 TXT 与 HTML 报告。全程本地解析，不上传、不联网。",
+  "brief": "两份 APK 逐项找不同",
+  "author": "AnTools",
+  "type": "tool",
+  "icon": "assets/icon.png",
+  "entry": "ui/index.html",
+  "permissions": [
+    "file.limited",
+    "ui.toast"
+  ],
+  "minApi": 24,
+  "accept": "application/vnd.android.package-archive,.apk",
+  "zip": "com.antools.apkdiff.li-1.1.0.zip",
+  "size": 85778,
+  "sha256": "d156e8329e01869573379e69d3a5f6425355490620bb1b63000ff0def4953368",
+  "uploadtime": "2026-12-18T21:14:14+08:00",
+  "updatetime": "2026-12-18T21:14:14+08:00",
+  "versions": [
+    {
+      "version": "1.1.0",
+      "zip": "com.antools.apkdiff.li-1.1.0.zip",
+      "size": 85778,
+      "sha256": "d156e8329e01869573379e69d3a5f6425355490620bb1b63000ff0def4953368",
+      "updatetime": "2026-12-18T21:14:14+08:00"
+    },
+    {
+      "version": "1.0.1",
+      "zip": "com.antools.apkdiff.li-1.0.1.zip",
+      "size": 81935,
+      "sha256": "6f55ee1cbf7c61e4c9ad85ee6f96f756db72b4540a828eb756786959ffeb6ce6",
+      "updatetime": "2026-12-18T21:14:14+08:00"
+    },
+    {
+      "version": "1.0.0",
+      "zip": "com.antools.apkdiff.li-1.0.0.zip",
+      "size": 79924,
+      "sha256": "366e44ebf087d76f49d3f8216560d9e184504c686c2ac909966f3fc4c325898d",
+      "updatetime": "2026-12-18T21:14:14+08:00"
+    }
+  ]
+}
